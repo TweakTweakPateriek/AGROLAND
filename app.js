@@ -90,6 +90,7 @@
         hero.classList.remove("home-fading", "home-text-out");
         void hero.offsetWidth;
         slide.classList.add("fade-away");
+        hero.classList.add("home-return-bg");
         hero.classList.remove("home-reset");
         firstTitle.removeAttribute("aria-hidden");
         firstAction.removeAttribute("tabindex");
