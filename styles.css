@@ -374,3 +374,17 @@ button, input, textarea { font: inherit; }
 .hero-home.home-text-out > h1 .hero-line { animation: home-line-out .55s .48s ease both; }
 @keyframes home-accent-out { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @keyframes home-line-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(22px); } }
+
+/* Foto 2 start zijn eigen animaties pas zodra de foto verschijnt. */
+.hero-home .home-second-slide .hero-line,
+.hero-home .home-second-slide .hero-copy::after,
+.hero-home .home-second-slide .hero-action { animation: none; opacity: 0; }
+.hero-home .home-second-slide.is-visible .hero-line-one { animation: hero-line-in .78s .86s cubic-bezier(.2,.75,.25,1) both; }
+.hero-home .home-second-slide.is-visible .hero-line-two { animation: hero-line-in .78s .98s cubic-bezier(.2,.75,.25,1) both; }
+.hero-home .home-second-slide.is-visible .hero-copy::after { opacity: 1; animation: accent-line-in .55s 1.55s cubic-bezier(.2,.75,.25,1) both; }
+.hero-home .home-second-slide.is-visible .hero-action { animation: cta-in .68s 1.75s cubic-bezier(.2,.75,.25,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-home .home-second-slide.is-visible .hero-line,
+  .hero-home .home-second-slide.is-visible .hero-copy::after,
+  .hero-home .home-second-slide.is-visible .hero-action { opacity: 1; }
+}
