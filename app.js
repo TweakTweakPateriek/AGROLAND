@@ -74,12 +74,10 @@
       firstAction.tabIndex = -1;
       setTimeout(() => {
         hero.classList.add("home-fading");
-        setTimeout(() => {
-          slide.classList.add("is-visible");
-          slide.inert = false;
-          slide.removeAttribute("aria-hidden");
-          setTimeout(showFirst, 5430);
-        }, 750);
+        slide.classList.add("is-visible");
+        slide.inert = false;
+        slide.removeAttribute("aria-hidden");
+        setTimeout(showFirst, 5430);
       }, 1400);
     }
     function showFirst() {
@@ -88,17 +86,15 @@
       slide.inert = true;
       slide.setAttribute("aria-hidden", "true");
       setTimeout(() => {
-        slide.classList.add("fade-away");
         hero.classList.add("home-reset");
-        setTimeout(() => {
-          slide.classList.remove("is-visible", "is-leaving", "fade-away");
-          hero.classList.remove("home-fading", "home-text-out");
-          void hero.offsetWidth;
-          hero.classList.remove("home-reset");
-          firstTitle.removeAttribute("aria-hidden");
-          firstAction.removeAttribute("tabindex");
-          setTimeout(showSecond, 5430);
-        }, 800);
+        hero.classList.remove("home-fading", "home-text-out");
+        void hero.offsetWidth;
+        slide.classList.add("fade-away");
+        hero.classList.remove("home-reset");
+        firstTitle.removeAttribute("aria-hidden");
+        firstAction.removeAttribute("tabindex");
+        setTimeout(() => slide.classList.remove("is-visible", "is-leaving", "fade-away"), 800);
+        setTimeout(showSecond, 5430);
       }, 1400);
     }
     const begin = () => setTimeout(showSecond, Math.max(0, 5430 - (performance.now() - started)));
