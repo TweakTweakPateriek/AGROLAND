@@ -400,3 +400,7 @@ button, input, textarea { font: inherit; }
 /* Houd de eerste foto zichtbaar achter de terugkerende overgang. */
 .hero-home.home-return-bg::before { animation: none; opacity: 1; }
 .hero-home.home-return-bg.home-fading::before { animation: home-first-out .75s ease forwards; }
+
+/* Een kort wit moment tussen de hoofdfoto's. */
+.hero-home.home-fading::before { animation-duration: .55s; }
+.home-second-slide.fade-away { transition-duration: .55s; }
