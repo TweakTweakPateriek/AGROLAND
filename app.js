@@ -74,7 +74,7 @@
         hero.classList.add("home-fading");
         setTimeout(() => { slide.classList.add("is-visible"); slide.inert = false; slide.removeAttribute("aria-hidden"); }, 750);
       }, 1400);
-    }, Math.max(0, 7430 - (performance.now() - started)));
+    }, Math.max(0, 5430 - (performance.now() - started)));
     if (image.complete) showSecond(); else { image.onload = showSecond; }
   }
 
