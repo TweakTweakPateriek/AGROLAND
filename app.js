@@ -56,6 +56,8 @@
   site.innerHTML = nav + pages[page] + footer;
   if (page === "home") {
     const hero = document.querySelector(".hero-home");
+    const firstTitle = hero.querySelector(":scope > h1");
+    const firstAction = hero.querySelector(":scope > .hero-action");
     const slide = document.createElement("div");
     slide.className = "home-second-slide";
     slide.setAttribute("aria-hidden", "true");
@@ -65,17 +67,42 @@
     const image = new Image();
     image.src = assets("products-hero.jpg");
     const started = performance.now();
-    const showSecond = () => setTimeout(() => {
+    function showSecond() {
+      if (firstAction === document.activeElement) { setTimeout(showSecond, 1000); return; }
       hero.classList.add("home-text-out");
-      hero.querySelector("h1").setAttribute("aria-hidden", "true");
-      const firstAction = hero.querySelector(":scope > .hero-action");
+      firstTitle.setAttribute("aria-hidden", "true");
       firstAction.tabIndex = -1;
       setTimeout(() => {
         hero.classList.add("home-fading");
-        setTimeout(() => { slide.classList.add("is-visible"); slide.inert = false; slide.removeAttribute("aria-hidden"); }, 750);
+        setTimeout(() => {
+          slide.classList.add("is-visible");
+          slide.inert = false;
+          slide.removeAttribute("aria-hidden");
+          setTimeout(showFirst, 5430);
+        }, 750);
       }, 1400);
-    }, Math.max(0, 5430 - (performance.now() - started)));
-    if (image.complete) showSecond(); else { image.onload = showSecond; }
+    }
+    function showFirst() {
+      if (slide.contains(document.activeElement)) { setTimeout(showFirst, 1000); return; }
+      slide.classList.add("is-leaving");
+      slide.inert = true;
+      slide.setAttribute("aria-hidden", "true");
+      setTimeout(() => {
+        slide.classList.add("fade-away");
+        hero.classList.add("home-reset");
+        setTimeout(() => {
+          slide.classList.remove("is-visible", "is-leaving", "fade-away");
+          hero.classList.remove("home-fading", "home-text-out");
+          void hero.offsetWidth;
+          hero.classList.remove("home-reset");
+          firstTitle.removeAttribute("aria-hidden");
+          firstAction.removeAttribute("tabindex");
+          setTimeout(showSecond, 5430);
+        }, 800);
+      }, 1400);
+    }
+    const begin = () => setTimeout(showSecond, Math.max(0, 5430 - (performance.now() - started)));
+    if (image.complete && image.naturalWidth) begin(); else image.onload = begin;
   }
 
   if (page === "about") {
