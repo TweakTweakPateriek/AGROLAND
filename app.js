@@ -60,17 +60,20 @@
     slide.className = "home-second-slide";
     slide.setAttribute("aria-hidden", "true");
     slide.inert = true;
-    slide.innerHTML = '<h2 class="hero-copy home-second-copy">Kwaliteit begint<br>bij de bodem.</h2><a class="button hero-action" href="wat-we-doen.html">Ontdek onze producten</a>';
+    slide.innerHTML = '<h2 class="hero-copy home-second-copy"><span class="hero-line hero-line-one">Kwaliteit begint</span><span class="hero-line hero-line-two">bij de bodem.</span></h2><a class="button hero-action" href="wat-we-doen.html">Ontdek onze producten</a>';
     hero.append(slide);
     const image = new Image();
     image.src = assets("products-hero.jpg");
     const started = performance.now();
     const showSecond = () => setTimeout(() => {
-      hero.classList.add("home-fading");
+      hero.classList.add("home-text-out");
       hero.querySelector("h1").setAttribute("aria-hidden", "true");
       const firstAction = hero.querySelector(":scope > .hero-action");
       firstAction.tabIndex = -1;
-      setTimeout(() => { slide.classList.add("is-visible"); slide.inert = false; slide.removeAttribute("aria-hidden"); }, 750);
+      setTimeout(() => {
+        hero.classList.add("home-fading");
+        setTimeout(() => { slide.classList.add("is-visible"); slide.inert = false; slide.removeAttribute("aria-hidden"); }, 750);
+      }, 700);
     }, Math.max(0, 7430 - (performance.now() - started)));
     if (image.complete) showSecond(); else { image.onload = showSecond; }
   }
