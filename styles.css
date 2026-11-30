@@ -366,3 +366,11 @@ button, input, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .home-second-slide.is-visible .hero-line, .home-second-slide.is-visible .hero-action { opacity: 1; }
 }
+
+/* De eerste inhoud verdwijnt in omgekeerde volgorde. */
+.hero-home.home-text-out > h1 { opacity: 1; transform: none; transition: none; }
+.hero-home.home-text-out > .hero-action { animation: home-content-out .55s ease both; }
+.hero-home.home-text-out > h1::after { animation: home-accent-out .45s .22s ease both; }
+.hero-home.home-text-out > h1 .hero-line { animation: home-line-out .55s .48s ease both; }
+@keyframes home-accent-out { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes home-line-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(22px); } }
