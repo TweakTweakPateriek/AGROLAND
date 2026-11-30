@@ -351,3 +351,18 @@ button, input, textarea { font: inherit; }
 
 .hero-home.home-fading > .hero-action { animation: home-first-out .75s ease forwards; }
 @media (prefers-reduced-motion: reduce) { .hero-home.home-fading::before, .hero-home.home-fading > .hero-action { animation-duration: .01ms !important; } }
+
+/* Eerst de inhoud laten verdwijnen, daarna wisselen van foto. */
+.hero-home.home-text-out > h1 { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.hero-home.home-text-out > .hero-action { animation: home-content-out .65s ease forwards; pointer-events: none; }
+@keyframes home-content-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(14px); } }
+.home-second-slide .hero-line { display: block; opacity: 0; }
+.home-second-slide .hero-copy::after { opacity: 0; transform: scaleX(0); transform-origin: right; }
+.home-second-slide .hero-action { opacity: 0; }
+.home-second-slide.is-visible .hero-line-one { animation: hero-line-in .78s .86s cubic-bezier(.2,.75,.25,1) both; }
+.home-second-slide.is-visible .hero-line-two { animation: hero-line-in .78s .98s cubic-bezier(.2,.75,.25,1) both; }
+.home-second-slide.is-visible .hero-copy::after { opacity: 1; animation: accent-line-in .55s 1.55s cubic-bezier(.2,.75,.25,1) both; }
+.home-second-slide.is-visible .hero-action { animation: cta-in .68s 1.75s cubic-bezier(.2,.75,.25,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .home-second-slide.is-visible .hero-line, .home-second-slide.is-visible .hero-action { opacity: 1; }
+}
