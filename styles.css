@@ -337,3 +337,17 @@ button, input, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .about-copy.reveal > h1, .about-copy.reveal > p { opacity: 1; transform: none; transition: none; }
 }
+
+/* Tweede beeld op de homepage. */
+.hero-home.home-fading::before { animation: home-first-out .75s ease forwards; }
+.hero-home > h1, .hero-home > .hero-action { transition: opacity .75s ease; }
+.hero-home.home-fading > h1, .hero-home.home-fading > .hero-action { opacity: 0; pointer-events: none; }
+@keyframes home-first-out { from { opacity: 1; } to { opacity: 0; } }
+.home-second-slide { position: absolute; inset: 0; z-index: 2; display: flex; justify-content: flex-end; align-items: flex-start; padding: clamp(36px, 4vw, 66px) clamp(28px, 5.7vw, 96px); background: linear-gradient(90deg, transparent 35%, #ffffff99 100%), url("assets/products-hero.jpg") center / cover no-repeat; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
+.home-second-slide.is-visible { opacity: 1; pointer-events: auto; }
+.home-second-copy { margin: .67em 0; max-width: 700px; animation: none; }
+.home-second-copy::after { background: var(--accent); }
+@media (max-width: 620px) { .home-second-slide { padding: 25px 20px; background-position: center, 56% center; } .home-second-copy { font-size: clamp(23px, 6vw, 28px); max-width: 100%; } }
+
+.hero-home.home-fading > .hero-action { animation: home-first-out .75s ease forwards; }
+@media (prefers-reduced-motion: reduce) { .hero-home.home-fading::before, .hero-home.home-fading > .hero-action { animation-duration: .01ms !important; } }
