@@ -73,8 +73,8 @@
       firstTitle.setAttribute("aria-hidden", "true");
       firstAction.tabIndex = -1;
       setTimeout(() => {
-        hero.classList.add("home-fading");
         slide.classList.add("is-visible");
+        setTimeout(() => hero.classList.add("home-fading"), 800);
         slide.inert = false;
         slide.removeAttribute("aria-hidden");
         setTimeout(showFirst, 5430);
