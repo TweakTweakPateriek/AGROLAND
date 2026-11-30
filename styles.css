@@ -402,5 +402,5 @@ button, input, textarea { font: inherit; }
 .hero-home.home-return-bg.home-fading::before { animation: home-first-out .75s ease forwards; }
 
 /* Een kort wit moment tussen de hoofdfoto's. */
-.hero-home.home-fading::before { animation-duration: .55s; }
-.home-second-slide.fade-away { transition-duration: .55s; }
+.hero-home.home-fading::before { animation-duration: .35s; }
+.home-second-slide.fade-away { transition-duration: .35s; }

@@ -79,7 +79,7 @@
           slide.inert = false;
           slide.removeAttribute("aria-hidden");
           setTimeout(showFirst, 5430);
-        }, 550);
+        }, 350);
       }, 1400);
     }
     function showFirst() {
@@ -98,7 +98,7 @@
           firstTitle.removeAttribute("aria-hidden");
           firstAction.removeAttribute("tabindex");
           setTimeout(showSecond, 5430);
-        }, 550);
+        }, 350);
       }, 1400);
     }
     const begin = () => setTimeout(showSecond, Math.max(0, 5430 - (performance.now() - started)));
