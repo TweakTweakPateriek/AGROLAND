@@ -396,3 +396,7 @@ button, input, textarea { font: inherit; }
 .home-second-slide.fade-away { opacity: 0; pointer-events: none; }
 .hero-home.home-reset::before, .hero-home.home-reset > h1 .hero-line,
 .hero-home.home-reset > h1::after, .hero-home.home-reset > .hero-action { animation: none !important; opacity: 0; }
+
+/* Houd de eerste foto zichtbaar achter de terugkerende overgang. */
+.hero-home.home-return-bg::before { animation: none; opacity: 1; }
+.hero-home.home-return-bg.home-fading::before { animation: home-first-out .75s ease forwards; }
