@@ -404,3 +404,11 @@ button, input, textarea { font: inherit; }
 /* Een kort wit moment tussen de hoofdfoto's. */
 .hero-home.home-fading::before { animation-duration: .35s; }
 .home-second-slide.fade-away { transition-duration: .35s; }
+
+/* Uitsnede van de hoofdfoto's op telefoons. */
+@media (max-width: 620px) {
+  .hero-home::before { background-position: 76% center; }
+  .home-second-slide { background-position: center, 48% center; }
+  .hero-contact::before { background-position: 42% 38%; }
+  .hero-contact::after { background: linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.72) 24%, rgba(255,255,255,0) 48%); }
+}
